@@ -1,0 +1,595 @@
+/* ============================================================
+   CSS CUSTOM PROPERTIES — Light theme (default)
+   Colours derived from Şakıp Sabancı Anadolu Lisesi logo
+   ============================================================ */
+:root {
+  --bg:           #f4f7fb;
+  --bg-card:      #ffffff;
+  --bg-alt:       #e8eef8;
+  --text:         #111827;
+  --text-muted:   #5a6a82;
+  --accent:       #1e3a6e;
+  --accent-hover: #16306a;
+  --accent-light: #dce8f8;
+  --border:       #c5d3e8;
+  --shadow:       rgba(30, 58, 110, 0.08);
+  --shadow-hover: rgba(30, 58, 110, 0.16);
+  --radius:       12px;
+  --font:         'Inter', system-ui, -apple-system, sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg:           #0d1117;
+  --bg-card:      #161d2b;
+  --bg-alt:       #111827;
+  --text:         #e8edf5;
+  --text-muted:   #8899b4;
+  --accent:       #6b9ee8;
+  --accent-hover: #84b0f0;
+  --accent-light: #0f1f3a;
+  --border:       #253350;
+  --shadow:       rgba(0, 0, 0, 0.4);
+  --shadow-hover: rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================================
+   TRANSITIONS — applied globally for theme switch smoothness
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  transition:
+    background-color 0.25s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  font-weight: 700;
+  margin-top: 0;
+}
+
+p { margin-top: 0; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 4px var(--shadow);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 60px;
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo-school {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  margin-left: auto;
+}
+
+.site-nav a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover { color: var(--accent); }
+
+.theme-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.theme-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section {
+  padding: 4rem 0;
+}
+
+.section--alt {
+  background: var(--bg-alt);
+}
+
+.section-title {
+  font-size: 1.75rem;
+  margin-bottom: 0.35rem;
+  color: var(--text);
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+/* ============================================================
+   FILTER BAR
+   ============================================================ */
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.search-wrap {
+  position: relative;
+  max-width: 380px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.6rem 0.75rem 0.6rem 2.3rem;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.tag-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag-btn {
+  padding: 0.35rem 0.85rem;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.tag-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tag-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ============================================================
+   MEAL GRID
+   ============================================================ */
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.no-results {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 3rem 0;
+  font-size: 1rem;
+}
+
+/* ============================================================
+   MEAL CARD
+   ============================================================ */
+.meal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--shadow);
+  display: flex;
+  flex-direction: column;
+
+  /* Entrance animation */
+  opacity: 0;
+  transform: translateY(16px);
+  animation: card-in 0.35s ease forwards;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+@keyframes card-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.meal-card:hover {
+  box-shadow: 0 6px 20px var(--shadow-hover);
+  transform: translateY(-2px);
+  /* override animation end state */
+  opacity: 1;
+}
+
+/* Card photo */
+.card-photo {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background: var(--bg-alt);
+}
+
+.card-photo-placeholder {
+  width: 100%;
+  height: 200px;
+  background: var(--bg-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: var(--border);
+}
+
+/* Card body */
+.card-body {
+  padding: 1rem 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.card-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+  color: var(--text);
+}
+
+.card-desc {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+/* Tags on card */
+.tag {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Meal type tags */
+.tag--breakfast  { background: #fff3cd; color: #7a5800; }
+.tag--lunch      { background: #d4edda; color: #1a5c2e; }
+.tag--dinner     { background: #cce5ff; color: #0b3d6b; }
+.tag--snack      { background: #f8d7da; color: #6b1a20; }
+
+/* Goal tags */
+.tag--high-protein    { background: #e8d5f5; color: #4a1870; }
+.tag--quick-meal      { background: #fde8c8; color: #7a3c00; }
+.tag--budget-friendly { background: #d1f5e4; color: #0a4d2e; }
+.tag--low-carb        { background: #fce4ec; color: #6b0f2a; }
+
+/* Dark mode tag overrides */
+[data-theme="dark"] .tag--breakfast  { background: #3d2e00; color: #f5c842; }
+[data-theme="dark"] .tag--lunch      { background: #0d2e18; color: #5dd47a; }
+[data-theme="dark"] .tag--dinner     { background: #0b1f3a; color: #5ab0ff; }
+[data-theme="dark"] .tag--snack      { background: #2e0a0d; color: #f07880; }
+[data-theme="dark"] .tag--high-protein    { background: #200a38; color: #c97cf0; }
+[data-theme="dark"] .tag--quick-meal      { background: #301800; color: #f0a050; }
+[data-theme="dark"] .tag--budget-friendly { background: #021f10; color: #50d490; }
+[data-theme="dark"] .tag--low-carb        { background: #2a0510; color: #f07090; }
+
+/* Nutrition table */
+.nutrition {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.85rem;
+  margin-top: auto;
+}
+
+.nutrition li {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.78rem;
+}
+
+.nutrition li span {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nutrition li strong {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3rem;
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.about-goals {
+  margin: 1.25rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+}
+
+.about-goals li {
+  margin-bottom: 0.4rem;
+}
+
+.about-stats {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+  min-width: 200px;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.stat-item {
+  margin-bottom: 1.25rem;
+}
+
+.stat-item:last-child { margin-bottom: 0; }
+
+.stat-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.stat-unit {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ============================================================
+   QR SECTION
+   ============================================================ */
+.qr-inner {
+  text-align: center;
+}
+
+.qr-card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.qr-image-wrap {
+  width: 200px;
+  height: 200px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+}
+
+.qr-image-wrap.qr-placeholder::after {
+  content: "QR code coming soon";
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 1rem;
+}
+
+.qr-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.qr-label {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--text);
+}
+
+.qr-url {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--accent);
+  word-break: break-all;
+  margin-bottom: 0.5rem;
+}
+
+.qr-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  max-width: 260px;
+  text-align: center;
+  margin: 0;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.footer-inner p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer-note {
+  font-size: 0.75rem !important;
+  margin-top: 0.25rem !important;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 700px) {
+  .site-nav { display: none; }
+
+  .section { padding: 2.5rem 0; }
+
+  .section-title { font-size: 1.4rem; }
+
+  .about-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .about-stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .stat-item { margin-bottom: 0; }
+
+  .qr-card {
+    padding: 1.5rem 1.25rem;
+    width: 100%;
+  }
+}

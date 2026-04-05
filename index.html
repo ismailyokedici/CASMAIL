@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAS Meals — İsmail Emre Yılmaz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#feed" class="site-logo">
+        <img src="assets/Sakip_Sabanci_Lisesi_Logo.jpg" alt="Sakıp Sabancı Anadolu Lisesi" class="logo-school">
+        <span class="logo-text">CAS Meals</span>
+      </a>
+      <nav class="site-nav">
+        <a href="#feed">Feed</a>
+        <a href="#about">About</a>
+        <a href="#qr">QR Code</a>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <span class="theme-icon"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Feed Section -->
+    <section id="feed" class="section">
+      <div class="container">
+        <h1 class="section-title">Weekly Meals</h1>
+        <p class="section-subtitle">A record of what I cooked this week — with nutrition info for each meal.</p>
+
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="search-input" class="search-input" placeholder="Search meals or ingredients…" autocomplete="off">
+          </div>
+          <div id="tag-filters" class="tag-filters">
+          </div>
+        </div>
+
+        <div id="meal-grid" class="meal-grid">
+        </div>
+        <p id="no-results" class="no-results" hidden>No meals match your search. Try a different keyword or tag.</p>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section section--alt">
+      <div class="container about-inner">
+        <div class="about-text">
+          <h2 class="section-title">About This Project</h2>
+          <p>Hi, I'm <strong>İsmail Emre Yılmaz</strong>, a student at Sakıp Sabancı Anadolu Lisesi. This site is part of my <strong>CAS (Creativity, Activity, Service)</strong> project for the IB Diploma. The goal is to plan, cook, and document one nutritious meal each week — and share what I learn about food, nutrition, and cooking with others.</p>
+          <p>Every post includes a photo of the meal, a short description, and the basic nutrition info (calories, protein, carbs, fat). Meals are tagged by type and goal so you can find what suits you.</p>
+          <p>Everything is cooked at home with everyday ingredients. No special equipment, no fancy recipes — just real food that's affordable and easy to make.</p>
+          <ul class="about-goals">
+            <li>Cook a new meal every week</li>
+            <li>Learn to calculate and track nutrition</li>
+            <li>Build a library of quick, budget-friendly meals</li>
+            <li>Share it so others can use it too</li>
+          </ul>
+        </div>
+        <div class="about-stats" id="about-stats">
+        </div>
+      </div>
+    </section>
+
+    <!-- QR Code Section -->
+    <section id="qr" class="section">
+      <div class="container qr-inner">
+        <h2 class="section-title">Find This Site</h2>
+        <p class="section-subtitle">Scan the QR code below or visit the link to open this site on your phone.</p>
+        <div class="qr-card">
+          <div class="qr-image-wrap">
+            <img src="assets/qr-code.png" alt="QR code linking to this meal tracking site" class="qr-img" id="qr-img" onerror="this.parentElement.classList.add('qr-placeholder')">
+          </div>
+          <div class="qr-info">
+            <p class="qr-label">Scan to visit</p>
+            <p class="qr-url" id="qr-url"></p>
+            <p class="qr-hint">Scan and share on your posters to bring people to the meal feed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>CAS Meals &mdash; İsmail Emre Yılmaz &mdash; Sakıp Sabancı Anadolu Lisesi</p>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/filter.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
